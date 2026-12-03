@@ -34,10 +34,10 @@ export default function Register() {
 
   if (success) {
     return (
-      <div className="mx-auto max-w-md rounded-xl bg-white p-8 text-center shadow">
-        <h1 className="text-2xl font-bold text-emerald-700">Almost there!</h1>
-        <p className="mt-3 text-stone-600">{success}</p>
-        <Link to="/login" className="mt-6 inline-block font-medium text-emerald-700 underline">
+      <div className="brutal-card mx-auto max-w-md p-8 text-center shadow-hard-lg">
+        <h1 className="text-4xl">Almost there!</h1>
+        <p className="mt-4 border-[3px] border-ink bg-neon-green px-3 py-2 font-mono text-sm font-bold">{success}</p>
+        <Link to="/login" className="mt-6 inline-block font-bold text-electric-blue underline decoration-2 underline-offset-4 hover:bg-acid-yellow hover:text-ink">
           Go to log in
         </Link>
       </div>
@@ -45,9 +45,9 @@ export default function Register() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl bg-white p-8 shadow">
-      <h1 className="text-2xl font-bold text-stone-900">Create an account</h1>
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+    <div className="brutal-card mx-auto max-w-md p-8 shadow-hard-lg">
+      <h1 className="text-4xl">Create an account</h1>
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <FormField
           label="Full name"
           name="name"
@@ -84,18 +84,18 @@ export default function Register() {
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
         />
-        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+        {error && <p className="border-[3px] border-hot-coral bg-chalk px-3 py-2 font-mono text-sm font-bold text-hot-coral shadow-coral">{error}</p>}
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-emerald-700 py-2.5 font-medium text-white transition-colors hover:bg-emerald-800 disabled:opacity-60"
+          className="btn btn-primary btn-full"
         >
           {submitting ? "Creating account..." : "Sign up"}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-stone-600">
+      <p className="mt-6 text-center text-sm">
         Already have an account?{" "}
-        <Link to="/login" className="font-medium text-emerald-700 underline">
+        <Link to="/login" className="font-bold text-electric-blue underline decoration-2 underline-offset-4 hover:bg-acid-yellow hover:text-ink">
           Log in
         </Link>
       </p>

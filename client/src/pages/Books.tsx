@@ -14,10 +14,10 @@ const SORT_OPTIONS: Record<string, { label: string; sort: string; order: "asc" |
 };
 
 const pillClass = (active: boolean) =>
-  `rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+  `border-[3px] border-ink px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider transition ${
     active
-      ? "bg-emerald-700 text-white"
-      : "bg-white text-stone-600 shadow-sm hover:bg-stone-100"
+      ? "bg-acid-yellow shadow-hard-sm"
+      : "bg-chalk hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-bone hover:shadow-hard-sm"
   }`;
 
 export default function Books() {
@@ -82,9 +82,9 @@ export default function Books() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h1 className="text-3xl font-bold text-stone-900">Books</h1>
+        <h1 className="text-5xl sm:text-6xl">Books</h1>
         {data && (
-          <p className="text-sm text-stone-500">
+          <p className="border-[3px] border-ink bg-acid-yellow px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider shadow-hard-sm">
             {data.total} {data.total === 1 ? "book" : "books"}
           </p>
         )}
@@ -97,7 +97,7 @@ export default function Books() {
           onChange={(e) => handleSearchChange(e.target.value)}
           placeholder="Search by title or author"
           aria-label="Search books"
-          className="w-full rounded-lg border border-stone-300 bg-white px-4 py-2 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+          className="form-input"
         />
         <select
           value={sortKey in SORT_OPTIONS ? sortKey : "newest"}
@@ -105,7 +105,7 @@ export default function Books() {
             updateParams({ sort: e.target.value === "newest" ? "" : e.target.value, page: "" })
           }
           aria-label="Sort books"
-          className="rounded-lg border border-stone-300 bg-white px-3 py-2 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 sm:w-56"
+          className="form-input sm:w-60"
         >
           {Object.entries(SORT_OPTIONS).map(([key, option]) => (
             <option key={key} value={key}>
@@ -132,26 +132,23 @@ export default function Books() {
 
       <div className="mt-8">
         {isPending ? (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
             {Array.from({ length: 8 }, (_, i) => (
               <BookCardSkeleton key={i} />
             ))}
           </div>
         ) : isError ? (
-          <div className="rounded-xl bg-white p-8 text-center shadow-sm">
-            <p className="text-red-700">{getErrorMessage(error)}</p>
-            <button
-              onClick={() => refetch()}
-              className="mt-4 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800"
-            >
+          <div className="brutal-card p-8 text-center">
+            <p className="font-mono text-sm font-bold text-hot-coral">{getErrorMessage(error)}</p>
+            <button onClick={() => refetch()} className="btn btn-coral btn-sm mt-5">
               Try again
             </button>
           </div>
         ) : data.books.length === 0 ? (
-          <div className="rounded-xl bg-white p-8 text-center shadow-sm">
-            <p className="text-stone-600">No books match your search.</p>
+          <div className="brutal-card p-8 text-center">
+            <p className="font-serif text-2xl">No books match your search.</p>
             {hasFilters && (
-              <button onClick={clearFilters} className="mt-4 font-medium text-emerald-700 underline">
+              <button onClick={clearFilters} className="btn btn-primary btn-sm mt-5">
                 Clear filters
               </button>
             )}

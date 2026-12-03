@@ -5,9 +5,9 @@ export default function BookDetail() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Book details</h1>
-      <p className="mt-2 text-stone-600">
-        Book id from the URL: <code className="rounded bg-stone-200 px-1">{id}</code>
+      <h1 className="text-5xl sm:text-6xl">Book details</h1>
+      <p className="mt-4 font-mono text-sm">
+        Book id from the URL: <code className="bg-acid-yellow px-1 font-bold">{id}</code>
       </p>
     </div>
   );

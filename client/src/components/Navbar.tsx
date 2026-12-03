@@ -2,67 +2,75 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-    isActive
-      ? "bg-emerald-50 text-emerald-700"
-      : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
-  }`;
+   `border-b-2 py-1.5 font-mono text-xs font-bold uppercase tracking-widest transition-colors ${
+      isActive
+         ? "border-acid-yellow text-acid-yellow"
+         : "border-transparent text-chalk hover:border-acid-yellow hover:text-acid-yellow"
+   }`;
+
+// The loud yellow button with a coral offset shadow (Cart and Sign up).
+const yellowButton =
+   "border-[3px] border-ink bg-acid-yellow px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-[3px_3px_0_var(--color-hot-coral)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--color-hot-coral)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
+
+const outlineButton =
+   "border-2 border-bone px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-bone transition-colors hover:bg-bone hover:text-ink";
 
 export default function Navbar() {
-  const { user, loading, logout } = useAuth();
-  const navigate = useNavigate();
+   const { user, loading, logout } = useAuth();
+   const navigate = useNavigate();
 
-  function handleLogout() {
-    logout();
-    navigate("/");
-  }
+   function handleLogout() {
+      logout();
+      navigate("/");
+   }
 
-  return (
-    <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="text-xl font-bold text-emerald-700">
-          Leaf&amp;Ink
-        </Link>
-        <div className="flex items-center gap-1">
-          <NavLink to="/" end className={linkClass}>
-            Home
-          </NavLink>
-          <NavLink to="/books" className={linkClass}>
-            Books
-          </NavLink>
-          <NavLink to="/cart" className={linkClass}>
-            Cart
-          </NavLink>
+   return (
+      <header className="sticky top-0 z-50 border-b-[5px] border-acid-yellow bg-ink">
+         <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+            <Link
+               to="/"
+               className="font-display text-2xl font-black tracking-tight text-acid-yellow transition-transform hover:-skew-x-6"
+            >
+               Leaf<span className="italic text-chalk">&amp;Ink</span>
+            </Link>
 
-          {/* While we check a saved login, show nothing here to avoid a flicker. */}
-          {!loading &&
-            (user ? (
-              <>
-                <span className="hidden px-3 text-sm text-stone-500 sm:inline">
-                  Hi, {user.name.split(" ")[0]}
-                </span>
-                <button
-                  onClick={handleLogout}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900"
-                >
-                  Log out
-                </button>
-              </>
-            ) : (
-              <>
-                <NavLink to="/login" className={linkClass}>
-                  Log in
-                </NavLink>
-                <Link
-                  to="/register"
-                  className="ml-1 rounded-md bg-emerald-700 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-800"
-                >
-                  Sign up
-                </Link>
-              </>
-            ))}
-        </div>
-      </nav>
-    </header>
-  );
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+               <NavLink to="/" end className={linkClass}>
+                  Home
+               </NavLink>
+               <NavLink to="/books" className={linkClass}>
+                  Books
+               </NavLink>
+               <NavLink to="/cart" className={yellowButton}>
+                  Cart
+               </NavLink>
+
+               {/* While we check a saved login, show nothing here to avoid a flicker. */}
+               {!loading &&
+                  (user ? (
+                     <>
+                        <span className="hidden font-mono text-xs uppercase tracking-wider text-bone sm:inline">
+                           Hi, {user.name.split(" ")[0]}
+                        </span>
+                        <button
+                           onClick={handleLogout}
+                           className={outlineButton}
+                        >
+                           Log out
+                        </button>
+                     </>
+                  ) : (
+                     <>
+                        <NavLink to="/login" className={linkClass}>
+                           Log in
+                        </NavLink>
+                        <Link to="/register" className={outlineButton}>
+                           Sign up
+                        </Link>
+                     </>
+                  ))}
+            </div>
+         </nav>
+      </header>
+   );
 }

@@ -1,1 +1,243 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+/* ============================================================
+   THEME TOKENS (Tailwind v4)
+   Each token becomes ready-made classes, for example:
+   --color-acid-yellow  ->  bg-acid-yellow, text-acid-yellow, border-acid-yellow
+   --font-mono          ->  font-mono
+   --shadow-hard-md     ->  shadow-hard-md
+   ============================================================ */
+@theme {
+  /* Core palette */
+  --color-ink: #0a0a0a;
+  --color-paper: #f5f0e8;
+  --color-cream: #faf7f2;
+  --color-bone: #ede8df;
+  --color-chalk: #ffffff;
+
+  /* Accents */
+  --color-acid-yellow: #ffe400;
+  --color-hot-coral: #ff4b2b;
+  --color-electric-blue: #0037ff;
+  --color-neon-green: #00ff87;
+  --color-deep-violet: #3d00a0;
+  --color-dirty-pink: #ff6b9d;
+  --color-rust: #c0392b;
+
+  /* Fonts */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+  --font-body: "Instrument Sans", sans-serif;
+
+  /* Hard offset shadows (named hard-* so Tailwind's own shadow-sm/md/lg stay untouched) */
+  --shadow-hard-sm: 4px 4px 0px #0a0a0a;
+  --shadow-hard-md: 6px 6px 0px #0a0a0a;
+  --shadow-hard-lg: 10px 10px 0px #0a0a0a;
+  --shadow-hard-xl: 14px 14px 0px #0a0a0a;
+  --shadow-yellow: 6px 6px 0px #ffe400;
+  --shadow-coral: 6px 6px 0px #ff4b2b;
+  --shadow-blue: 6px 6px 0px #0037ff;
+
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* Subtle grain texture */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-acid-yellow);
+    color: var(--color-ink);
+  }
+}
+
+/* ============================================================
+   REUSABLE COMPONENT CLASSES
+   Used in JSX like: <button className="btn btn-primary">
+   ============================================================ */
+@layer components {
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 14px 28px;
+    border: 3px solid var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+      transform 0.15s var(--ease-snap),
+      box-shadow 0.15s var(--ease-snap);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn:hover {
+    transform: translate(-3px, -3px);
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none !important;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-primary {
+    background: var(--color-acid-yellow);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-hard-md);
+  }
+  .btn-primary:hover {
+    box-shadow: var(--shadow-hard-lg);
+  }
+
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+    box-shadow: var(--shadow-hard-md);
+  }
+  .btn-dark:hover {
+    box-shadow: var(--shadow-hard-lg);
+  }
+
+  .btn-coral {
+    background: var(--color-hot-coral);
+    color: #fff;
+    box-shadow: var(--shadow-hard-md);
+  }
+  .btn-coral:hover {
+    box-shadow: var(--shadow-hard-lg);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+
+  .btn-sm {
+    padding: 9px 18px;
+    font-size: 0.72rem;
+  }
+  .btn-lg {
+    padding: 18px 36px;
+    font-size: 0.875rem;
+  }
+  .btn-full {
+    width: 100%;
+  }
+
+  /* White card with thick border and hard shadow */
+  .brutal-card {
+    background: var(--color-chalk);
+    border: 3px solid var(--color-ink);
+    box-shadow: var(--shadow-hard-md);
+  }
+  .brutal-card-hover {
+    transition:
+      transform 0.2s var(--ease-snap),
+      box-shadow 0.2s var(--ease-snap);
+  }
+  .brutal-card-hover:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-hard-xl);
+  }
+
+  /* Form label and input */
+  .form-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #555;
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 14px 16px;
+    border: 3px solid var(--color-ink);
+    background: var(--color-paper);
+    outline: none;
+    transition:
+      box-shadow 0.2s,
+      border-color 0.2s;
+  }
+  .form-input:focus {
+    border-color: var(--color-electric-blue);
+    box-shadow: var(--shadow-blue);
+  }
+  .form-error {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-hot-coral);
+    margin-top: 4px;
+  }
+}
+
+/* ============================================================
+   MOTION (home page ticker)
+   ============================================================ */
+@layer components {
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}

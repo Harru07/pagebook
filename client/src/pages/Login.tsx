@@ -33,9 +33,9 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl bg-white p-8 shadow">
-      <h1 className="text-2xl font-bold text-stone-900">Log in</h1>
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+    <div className="brutal-card mx-auto max-w-md p-8 shadow-hard-lg">
+      <h1 className="text-4xl">Log in</h1>
+      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <FormField
           label="Email"
           name="email"
@@ -54,18 +54,18 @@ export default function Login() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+        {error && <p className="border-[3px] border-hot-coral bg-chalk px-3 py-2 font-mono text-sm font-bold text-hot-coral shadow-coral">{error}</p>}
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-emerald-700 py-2.5 font-medium text-white transition-colors hover:bg-emerald-800 disabled:opacity-60"
+          className="btn btn-primary btn-full"
         >
           {submitting ? "Logging in..." : "Log in"}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-stone-600">
+      <p className="mt-6 text-center text-sm">
         New here?{" "}
-        <Link to="/register" className="font-medium text-emerald-700 underline">
+        <Link to="/register" className="font-bold text-electric-blue underline decoration-2 underline-offset-4 hover:bg-acid-yellow hover:text-ink">
           Create an account
         </Link>
       </p>

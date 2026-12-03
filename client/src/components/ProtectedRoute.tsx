@@ -13,7 +13,7 @@ export default function ProtectedRoute({
   const { user, loading } = useAuth();
   const location = useLocation();
 
-  if (loading) return <p className="text-stone-500">Loading...</p>;
+  if (loading) return <p className="font-mono text-sm uppercase tracking-widest">Loading...</p>;
 
   if (!user) {
     // Send them to the login page, and remember where they wanted to go.
