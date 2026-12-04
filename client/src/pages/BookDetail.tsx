@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import AddToCartButton from "../components/AddToCartButton";
 import Reviews from "../components/Reviews";
 import WishlistButton from "../components/WishlistButton";
 import { useBook } from "../hooks/useBook";
@@ -184,7 +185,8 @@ export default function BookDetail() {
             <StockLabel stock={stock} />
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-start gap-4">
+            <AddToCartButton bookId={book.id} stock={stock} />
             <WishlistButton bookId={book.id} />
           </div>
 
