@@ -6,6 +6,7 @@ interface Props {
   message: string;
   confirmLabel?: string;
   pendingLabel?: string;
+  cancelLabel?: string;
   pending?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -20,6 +21,7 @@ export default function ConfirmDialog({
   message,
   confirmLabel = "Confirm",
   pendingLabel = "Deleting...",
+  cancelLabel = "Cancel",
   pending = false,
   onConfirm,
   onCancel,
@@ -52,7 +54,7 @@ export default function ConfirmDialog({
         <p className="mt-3 text-ink/80">{message}</p>
         <div className="mt-8 flex flex-wrap justify-end gap-3">
           <button onClick={onCancel} disabled={pending} className="btn btn-ghost btn-sm bg-chalk hover:bg-ink hover:text-chalk">
-            Cancel
+            {cancelLabel}
           </button>
           <button onClick={onConfirm} disabled={pending} className="btn btn-coral btn-sm">
             {pending ? pendingLabel : confirmLabel}

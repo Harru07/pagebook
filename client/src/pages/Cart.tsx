@@ -206,11 +206,17 @@ export default function Cart() {
               Fix the items marked above before checking out.
             </p>
           )}
-          <button disabled className="btn btn-primary btn-lg btn-full">
-            Checkout
-          </button>
+          {hasProblem ? (
+            <button disabled className="btn btn-primary btn-lg btn-full">
+              Checkout
+            </button>
+          ) : (
+            <Link to="/checkout" className="btn btn-primary btn-lg btn-full">
+              Checkout
+            </Link>
+          )}
           <p className="font-mono text-[0.7rem] uppercase tracking-wider text-ink/50">
-            Checkout opens in the next step.
+            Pay with cash on delivery.
           </p>
         </aside>
       </div>

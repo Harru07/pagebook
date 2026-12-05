@@ -57,6 +57,9 @@ export default function Navbar() {
           {!loading &&
             (user ? (
               <>
+                <NavLink to="/orders" className={linkClass}>
+                  Orders
+                </NavLink>
                 <span className="hidden font-mono text-xs uppercase tracking-wider text-bone sm:inline">
                   Hi, {user.name.split(" ")[0]}
                 </span>
