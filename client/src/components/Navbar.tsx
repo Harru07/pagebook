@@ -57,6 +57,11 @@ export default function Navbar() {
           {!loading &&
             (user ? (
               <>
+                {user.role === "admin" && (
+                  <NavLink to="/admin" className={linkClass}>
+                    Admin
+                  </NavLink>
+                )}
                 <NavLink to="/orders" className={linkClass}>
                   Orders
                 </NavLink>
